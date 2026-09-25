@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "python3 .claude/hooks/tally-reminder.py"}]}],
+    "SessionEnd":   [{"hooks": [{"type": "command", "command": "python3 .claude/hooks/tally-trigger.py"}]}]
+  }
+}

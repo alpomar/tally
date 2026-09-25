@@ -1,0 +1,6 @@
+{
+  "env": {
+    "SQL_USERNAME": "your-username",
+    "SQL_PASSWORD": "your-password"
+  }
+}
