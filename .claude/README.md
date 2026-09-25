@@ -1,8 +1,8 @@
 # Tally
 
-Wire Claude Code's session hooks to your own database so every session your
-team runs is captured, stored, and parsed into usage metrics automatically -
-by feature, not just by person or by month.
+Group session usage by feature ID and get a real answer to "what did this
+feature cost to build with an assistant," ready to sit next to whatever
+value story product is already telling.
 
 ## How it works
 
@@ -18,9 +18,20 @@ Claude Code fires a `SessionStart` hook when a session opens and a
   sessions and extracts metrics into `session_insight`: tokens, an estimated
   cost, duration, model, and feature IDs mentioned.
 
-Once `session_insight` is populated, you can group by feature ID and get a
-real answer to "what did this feature cost to build with an assistant" -
-ready to plug into whatever BI tool you already use.
+## Setup
+
+1. Create the `session` and `session_insight` tables from `jobs/schema.sql`
+   in your database.
+2. Copy `settings.local.json.example` to `settings.local.json` and fill in
+   your DB credentials (this file is gitignored).
+3. Swap the `connect()` call and driver in `hooks/tally-push.py` and
+   `jobs/tally-etl.py` for whatever database your team runs - both default
+   to Azure SQL via `pymssql`.
+4. Schedule `jobs/tally-etl.py` to run periodically (cron, etc.), or run it
+   by hand.
+
+`settings.json` already wires the two hooks up - nothing else to configure
+on the engineer's side.
 
 ## Repo structure
 
